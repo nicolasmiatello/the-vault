@@ -3421,6 +3421,7 @@ const GA = (() => {
   }, true);
   return (name, params) => gtag("event", name, params);
 })();
+const gaRoomPath = path => (ROOM.k !== "nba" ? ROOM.k + "/" : "") + String(path || "").replace(/^\/+/, "");
 const gaPage = (path, title) => GA("page_view", { page_location: location.origin + "/" + path, page_path: "/" + path, page_title: title || document.title });
 
 const CARDS = [
@@ -16574,9 +16575,9 @@ function parseHash(){
 let lastPath = "", lastSection = "";
 function render(){
   const { parts, params, path } = parseHash();
-  const pathChanged = path !== lastPath;
+  const pathChanged = (ROOM.k + "|" + path) !== lastPath;
   const section = parts[0] || "";
-  if (pathChanged){ S.tab = null; lastPath = path; S.shopLimit = SHOP_PAGE; setTimeout(() => { if (!soonActive()) gaPage((ROOM.k !== "nba" ? ROOM.k + "/" : "") + String(path || "").replace(/^\/+/, "")); }, 0); }
+  if (pathChanged){ S.tab = null; lastPath = ROOM.k + "|" + path; S.shopLimit = SHOP_PAGE; setTimeout(() => { if (!soonActive()) gaPage(gaRoomPath(path)); }, 0); }
   if (section !== lastSection){ S.filters = {}; S.filtersOpen = false; lastSection = section; }
   if (params.sort) S.sort = params.sort;
   S.q = params.q || "";
@@ -17281,7 +17282,7 @@ function playSoonVideo(){
 function openVault(){
   const el = $("#soon"); if (!el || el.hidden || el.classList.contains("opening")) return;
   el.classList.add("opening");
-  gaPage(String(parseHash().path || "").replace(/^\/+/, ""));
+  gaPage(gaRoomPath(parseHash().path));
   setTimeout(() => el.classList.add("opened"), 3500);
   setTimeout(() => { el.hidden = true; el.innerHTML = ""; el.className = "soon"; document.body.classList.remove("soon-on"); playIntro(); }, 4700);
 }
