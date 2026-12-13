@@ -15,6 +15,15 @@
 .btn-group.btn-group-solid .wa-ico{stroke:#062b14}
 .btn-group.btn-group-solid:hover{background:#3ee07f; color:#062b14}
 .gstrip{padding:14px 0 0}
+.ig-in{display:flex; align-items:center; gap:10px; margin-top:8px; padding:7px 12px; border-radius:10px; border:1px solid rgba(201,162,39,.35); background:linear-gradient(90deg,rgba(201,162,39,.10),rgba(201,162,39,.02)); color:inherit; text-decoration:none; font-size:13px}
+.ig-ico{flex:0 0 auto; width:26px; height:26px; display:grid; place-items:center; color:var(--gold)}
+.ig-ico svg{width:24px; height:24px}
+.ig-txt{flex:1; min-width:0; opacity:.85; line-height:1.35}
+.ig-txt b{color:var(--gold); font-weight:600}
+.ig-txt i{font-style:normal; opacity:.75}
+.ig-txt u{text-decoration:none; opacity:.75}
+.ig-go{flex:0 0 auto; color:var(--gold); font-size:12px; font-weight:600; white-space:nowrap}
+@media(max-width:560px){.ig-in{font-size:12px; padding:7px 10px; gap:8px} .ig-txt i{display:block} .ig-txt u{display:none} .ig-go{display:none}}
 .gs-in{display:flex; align-items:center; gap:14px; padding:13px 16px; border-radius:10px; border:1px solid rgba(37,211,102,.45); background:linear-gradient(90deg,rgba(37,211,102,.16),rgba(37,211,102,.04)); color:inherit; text-decoration:none}
 .gs-ico{flex:0 0 auto; width:40px; height:40px; border-radius:50%; background:#25D366; display:grid; place-items:center}
 .gs-ico .wa-ico{width:22px; height:22px; stroke:#062b14}
@@ -40,7 +49,7 @@ html[data-room="f1"] [data-playbook], html[data-room="f1"] [data-sc-tool="playbo
 html[data-room="f1"] .hero-court{background-image:url("img/hero-f1.jpg"); background-position:50% 45%}
 html[data-room="futbol"] .hero-court{background-image:url("img/hero-pitch.jpg?v=489"); background-position:50% 30%}
 .foot-origin{display:inline-flex; align-items:center; gap:10px; margin-top:16px; padding:10px 14px; border:1px solid rgba(201,162,39,.35); border-radius:12px; color:var(--silver); font-size:12.5px; line-height:1.45; text-decoration:none; transition:border-color .2s, color .2s}
-.foot-origin svg{width:22px; height:22px; flex:none; color:var(--gold)}
+.foot-origin svg{width:26px; height:26px; flex:none}
 .foot-col a.foot-origin{display:flex; flex-direction:row; width:fit-content; max-width:100%; padding:10px 16px 10px 12px; font-size:12.5px}
 .foot-origin span{display:block}
 .foot-origin b{color:var(--gold); font-weight:600}
@@ -3025,7 +3034,7 @@ html.ua-samsung .room-bar button.on{background:#0c0b08!important; color:#E8C766!
       <div class="foot-col">
         <img class="foot-logo" src="img/logo-full.webp?v=261" alt="Final Cards" width="520" height="386">
         <p style="color:var(--silver); font-size:13.5px; margin-top:14px; max-width:38ch" id="footTag">Quedate con una parte del juego. Autógrafos, rookies, patches, game-worn y cartas especiales de la NBA, elegidas una por una.</p>
-        <a class="foot-origin" href="https://www.instagram.com/camisetas_nba2/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg><span>Un proyecto nacido de <b>@camisetas_nba2</b><br>Más de 10 años vendiendo en redes</span></a>
+        <a class="foot-origin" href="https://www.instagram.com/camisetas_nba2/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igG2" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#igG2)"/><rect x="5.6" y="5.6" width="12.8" height="12.8" rx="3.9" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="15.9" cy="8.1" r=".95" fill="#fff"/></svg><span>Un proyecto nacido de <b>@camisetas_nba2</b><br>Más de 10 años vendiendo en redes</span></a>
       </div>
       <div class="foot-col">
         <h5>Tienda</h5>
@@ -15958,6 +15967,11 @@ function pageHome(){
       <span class="gs-ico">${WA_ICON}</span>
       <span class="gs-txt"><b>Sumate al grupo de WhatsApp</b><span>Descuentos y cartas que salen primero en el grupo, antes que en la página.</span></span>
       <span class="gs-go">Unirme →</span>
+    </a>
+    <a class="ig-in" href="https://www.instagram.com/camisetas_nba2/" target="_blank" rel="noopener" onclick="try{gtag('event','ir_al_perfil',{origen:'web-inicio'})}catch(e){}">
+      <span class="ig-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igG1" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#igG1)"/><rect x="5.6" y="5.6" width="12.8" height="12.8" rx="3.9" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="15.9" cy="8.1" r=".95" fill="#fff"/></svg></span>
+      <span class="ig-txt">Un proyecto nacido de <b>@camisetas_nba2</b><u> · </u><i>más de 10 años vendiendo en redes</i></span>
+      <span class="ig-go">Ver perfil →</span>
     </a></div></section>
 
   ${papaCo ? `<section class="papa-promo"><div class="wrap">
