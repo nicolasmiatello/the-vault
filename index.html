@@ -39,6 +39,12 @@ html[data-room="f1"] a[href="#/game-worn"]{display:none!important}
 html[data-room="f1"] [data-playbook], html[data-room="f1"] [data-sc-tool="playbook"]{display:none!important}
 html[data-room="f1"] .hero-court{background-image:url("img/hero-f1.jpg"); background-position:50% 45%}
 html[data-room="futbol"] .hero-court{background-image:url("img/hero-pitch.jpg?v=489"); background-position:50% 30%}
+.foot-origin{display:inline-flex; align-items:center; gap:10px; margin-top:16px; padding:10px 14px; border:1px solid rgba(201,162,39,.35); border-radius:12px; color:var(--silver); font-size:12.5px; line-height:1.45; text-decoration:none; transition:border-color .2s, color .2s}
+.foot-origin svg{width:22px; height:22px; flex:none; color:var(--gold)}
+.foot-col a.foot-origin{display:flex; flex-direction:row; width:fit-content; max-width:100%; padding:10px 16px 10px 12px; font-size:12.5px}
+.foot-origin span{display:block}
+.foot-origin b{color:var(--gold); font-weight:600}
+.foot-origin:hover{border-color:var(--gold); color:#fff}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- el sitio ya es oscuro: así los navegadores en "modo oscuro" no le aplican su oscurecido automático -->
@@ -3019,6 +3025,7 @@ html.ua-samsung .room-bar button.on{background:#0c0b08!important; color:#E8C766!
       <div class="foot-col">
         <img class="foot-logo" src="img/logo-full.webp?v=261" alt="Final Cards" width="520" height="386">
         <p style="color:var(--silver); font-size:13.5px; margin-top:14px; max-width:38ch" id="footTag">Quedate con una parte del juego. Autógrafos, rookies, patches, game-worn y cartas especiales de la NBA, elegidas una por una.</p>
+        <a class="foot-origin" href="https://www.instagram.com/camisetas_nba2/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg><span>Un proyecto nacido de <b>@camisetas_nba2</b><br>Más de 10 años vendiendo en redes</span></a>
       </div>
       <div class="foot-col">
         <h5>Tienda</h5>
@@ -3379,6 +3386,7 @@ const SETTINGS = {
   soonPreview: false,       // muestra la pantalla también en el artifact, con botón para cerrarla (solo para verla)
   cyber: { from: "2026-11-02T00:00:00-03:00", to: "2026-11-09T00:00:00-03:00", label: "CyberMonday", keepAfter: true, preview: false },   // promo: arranca el lunes 2/11 00:00 y termina el domingo 8/11 a las 23:59 (se apaga sola; extendida). Los % por carta/set están en CYBER_DEALS. preview:true = se ve siempre (solo para mirarla). En el sitio real se puede ver antes con ?cyber=1 (y ?cyber=0 lo saca)
   vaultOver: 60,            // una carta es "Premium" cuando su precio supera este valor (USD)
+  vaultOverRoom: { f1: 40 },   // por sala: en F1 es Premium desde $ 60.000 (40 USD × 1.500), mirando el precio de venta
   auctions: false,          // subastas apagadas por ahora: poner true para volver a mostrarlas
   heroStats: null,          // se calculan solas con el stock (ver heroStatsLive)
   currency: "USD",
@@ -14710,7 +14718,7 @@ const ROOM_SRC = {
   nba:    { cards: S.inventory, combos: COMBOS.slice(), teams: TEAMS.slice(), cols: COLLECTIONS.slice() },
   futbol: { cards: CARDS_FUTBOL.concat(ARCHIVE.filter(c => c.sport === "futbol")).map(c => ({...c, vault: Number(c.wasPrice || c.price) > SETTINGS.vaultOver})),
             combos: COMBOS_FUTBOL, teams: TEAMS_FUTBOL, cols: COLLECTIONS_FUTBOL },
-  f1:     { cards: CARDS_F1.concat(ARCHIVE.filter(c => c.sport === "f1")).map(c => ({...c, vault: Number(c.wasPrice || c.price) > SETTINGS.vaultOver})),
+  f1:     { cards: CARDS_F1.concat(ARCHIVE.filter(c => c.sport === "f1")).map(c => ({...c, vault: Number(c.price) > SETTINGS.vaultOverRoom.f1})),
             combos: COMBOS_F1, teams: TEAMS_F1, cols: COLLECTIONS_F1 }
 };
 /* textos que cambian según la sala */
@@ -14809,7 +14817,7 @@ const esc = s => String(s==null?"":s).replace(/[&<>"']/g, m => ({"&":"&amp;","<"
 const isArs = it => !!(it && it.cur === "ARS");
 /* precio en pesos de cualquier carta: las de dólares se pasan con la cotización de referencia (solo para filtrar) */
 const pesoOf = c => isArs(c) ? Number(c.priceArs) : Math.round(Number(c.price) * SETTINGS.arsPerUsd);
-const vaultLbl = () => "Más de $ " + (SETTINGS.vaultOver * SETTINGS.arsPerUsd).toLocaleString("es-AR");
+const vaultLbl = () => "Más de $ " + (((typeof ROOM !== "undefined" && SETTINGS.vaultOverRoom[ROOM.k]) || SETTINGS.vaultOver) * SETTINGS.arsPerUsd).toLocaleString("es-AR");
 const curLbl = it => isArs(it) ? "$" : "USD";
 const priceNum = it => Number(isArs(it) ? it.priceArs : it.price).toLocaleString("es-AR");
 const money = (n, it) => isArs(it) ? "$ " + Number(it.priceArs).toLocaleString("es-AR") : "USD " + Number(n).toLocaleString("es-AR");
@@ -17046,7 +17054,7 @@ function pageSell(){
 }
 function pageStatic(kind){
   const content = {
-    about: ["Quiénes somos", "Una bóveda, no un local", `<p>Final Cards es un proyecto de coleccionistas argentinos. Cada carta publicada es de uno de nosotros, y cuando consultás te responde directamente quien la tiene.</p>
+    about: ["Quiénes somos", "Una bóveda, no un local", `<p>Final Cards nació de <a href="https://www.instagram.com/camisetas_nba2/" target="_blank" rel="noopener" style="color:var(--gold)">@camisetas_nba2</a>, con más de 10 años vendiendo en redes. Es un proyecto de coleccionistas argentinos: cada carta publicada es de uno de nosotros, y cuando consultás te responde directamente quien la tiene.</p>
       <p>Las cartas se describen como un coleccionista quiere leerlas: producto, set, subset, número de carta, tirada, tipo de autógrafo y estado. Si querés más fotos o ver un detalle, se piden por WhatsApp antes de comprar.</p>`],
     shipping: ["Envíos", "Cómo viajan las cartas", `<p>Enviamos a todo el país. Cada carta se embala correctamente para que viaje protegida.</p>
       <p>El costo y la forma de envío se cotizan por WhatsApp junto con la carta, antes de pagar.</p>
